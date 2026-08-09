@@ -345,7 +345,7 @@ local function render_agenda_buffer(range_kind, anchor_time)
     local body_lines, body_line_map = module.public.build_agenda_lines(entries)
 
     local header = string.format(
-        "*Journal Agenda: %s to %s (%s)%s*",
+        "*%s to %s (%s)%s*",
         os.date("%Y-%m-%d", from),
         os.date("%Y-%m-%d", to),
         range_kind,
