@@ -427,6 +427,10 @@ local function render_agenda_buffer(range_kind, anchor_time)
     vim.api.nvim_buf_set_lines(agenda_ui.buffer, 0, -1, true, lines)
     vim.bo[agenda_ui.buffer].modifiable = false
 
+    -- Leave the header (bold markup on line 1) and rule (line 2) behind the cursor,
+    -- so `concealcursor` doesn't reveal their raw `*`/`___` characters on open.
+    pcall(vim.api.nvim_win_set_cursor, agenda_ui.window, { math.min(3, #lines), 0 })
+
     -- Agenda entries should read fully expanded by default, unlike regular journal
     -- entries (which may be configured to start folded via core.concealer's
     -- `init_open_folds`). The concealer computes folds asynchronously, so defer.
